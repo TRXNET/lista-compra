@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<!-- saved from url=(0038)https://trxnet.github.io/lista-compra/ -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16a34a">
+<title>Índice</title>
+<style>
+:root{
+  --bg:#f3f6f4;--card:#ffffff;--text:#14211a;--muted:#62756a;--line:#e1e9e4;
+  --accent:#16a34a;--accent2:#0d9488;--accent-soft:#dcfce7;--on-accent:#ffffff;
+  --done-bg:#e8f7ee;--done-text:#2f6b46;--shadow:0 6px 18px rgba(20,60,40,.08);
+  --danger:#dc2626;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1512;--card:#17211c;--text:#e8f2ec;--muted:#94a99c;--line:#25332b;
+    --accent:#22c55e;--accent2:#14b8a6;--accent-soft:#143a24;--on-accent:#04210f;
+    --done-bg:#12301f;--done-text:#86d9a6;--shadow:0 6px 18px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1512;--card:#17211c;--text:#e8f2ec;--muted:#94a99c;--line:#25332b;
+  --accent:#22c55e;--accent2:#14b8a6;--accent-soft:#143a24;--on-accent:#04210f;
+  --done-bg:#12301f;--done-text:#86d9a6;--shadow:0 6px 18px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,Arial,sans-serif;padding-bottom:120px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.hidden{display:none!important}
+main{max-width:640px;margin:0 auto;padding:0 14px}
+
+.hero{margin:0 -14px;padding:26px 20px 30px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:0 0 28px 28px;box-shadow:var(--shadow)}
+.hero h1{margin:0;font-size:28px;letter-spacing:-.5px}
+.hero p{margin:6px 0 0;opacity:.92;font-size:15px}
+.hero .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.theme{background:rgba(255,255,255,.2);color:#fff;border-radius:50%;width:42px;height:42px;font-size:20px;flex:none}
+
+.list{display:grid;gap:10px;margin:18px 0}
+.row{background:var(--card);border:2px solid transparent;border-radius:18px;box-shadow:var(--shadow);overflow:hidden;transition:border-color .15s,background .15s}
+.row.on{border-color:var(--accent);background:var(--accent-soft)}
+.pick{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 16px;background:none;text-align:left}
+.emo{font-size:28px;width:40px;text-align:center;flex:none}
+.pname{flex:1;font-weight:650;font-size:17px}
+.tick{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:16px;color:transparent;flex:none;transition:all .15s}
+.row.on .tick{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.note{display:block;width:calc(100% - 32px);margin:0 16px 14px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:16px}
+.note::placeholder{color:var(--muted)}
+
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 70%,transparent);z-index:5}
+.bar .inner{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.cta{flex:1;padding:17px 18px;border-radius:16px;font-weight:700;font-size:17px;color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 20px rgba(22,163,74,.35)}
+.cta:active{transform:scale(.98)}
+.sec{padding:16px 18px;border-radius:16px;font-weight:650;background:var(--card);color:var(--text);border:1.5px solid var(--line)}
+.tools{display:flex;gap:8px;margin:16px 0 4px}
+.tools .sec{flex:1;padding:13px 10px;font-size:15px}
+
+.progress{margin:20px 0 6px;font-weight:650}
+.track{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .3s}
+.buy{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:0;box-shadow:var(--shadow);min-height:68px}
+.buy .box{width:30px;height:30px;border-radius:9px;border:2.5px solid var(--muted);display:grid;place-items:center;flex:none;color:transparent;font-weight:900}
+.buy .t{flex:1}
+.buy .t b{display:block;font-size:18px}
+.buy .t small{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
+.buy.bought{background:var(--done-bg);border-color:var(--accent);color:var(--done-text)}
+.buy.bought .box{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.buy.bought .t b{text-decoration:line-through}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+.msg{min-height:22px;margin:8px 2px;color:var(--muted);font-size:14px;text-align:center}
+.celebrate{text-align:center;font-weight:700;color:var(--done-text);margin:14px 0}
+
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{width:100%;max-width:640px;background:var(--card);border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet h3{margin:0 0 6px}
+.sheet p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.sheet textarea{width:100%;height:150px;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);font:13px ui-monospace,Menlo,monospace;resize:none}
+.sheet .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sheet .btns button{flex:1;min-width:120px;padding:14px;border-radius:12px;font-weight:650}
+.p{background:var(--accent);color:var(--on-accent)}
+.s{background:var(--bg);border:1.5px solid var(--line)}
+
+@media print{
+  body{background:#fff;color:#000;padding:0}
+  .hero,.bar,.tools,.progress,.track,.msg,.shade,.screenOnly{display:none!important}
+  .hero{display:block!important}
+  main{max-width:none}
+  .buy{box-shadow:none;border:0;border-bottom:1px solid #bbb;border-radius:0;padding:8px 0;background:#fff!important;color:#000!important;min-height:0}
+  .buy .box{color:transparent!important;background:none!important;border:1.5px solid #000!important;width:18px;height:18px;border-radius:3px}
+  .buy.bought .box{color:#000!important}
+  .printTitle{display:block!important;font-size:20px;margin:0 0 10px}
+}
+.printTitle{display:none}
+
+.account{margin:18px 0;padding:18px;border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+.account h2{margin:0 0 10px;font-size:20px}
+.account label{display:block;margin:10px 0}
+.account input{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.account .cta{width:100%;margin-top:8px}
+.session{display:flex;align-items:center;justify-content:space-between;gap:8px;overflow-wrap:anywhere}
+.session small{min-width:0}.session button{padding:10px}
+#syncState{font-size:14px;color:var(--muted);margin:8px 0}
+button:disabled{opacity:.55;cursor:wait}
+@media print{.account,#syncState{display:none!important}}
+.tools .reset{flex:0 0 auto;padding:8px 10px;font-size:12px;min-height:36px;color:var(--danger)}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero screenOnly">
+    <div class="top">
+      <div>
+        <h1>🛒 Índice</h1>
+        <p id="sub">4 productos elegidos</p>
+      </div>
+      <button class="theme" id="theme" aria-label="Cambiar tema">🌓</button>
+    </div>
+  </header>
+
+  
+  <section class="account screenOnly hidden" id="loginPanel">
+    <h2>Tu lista compartida</h2>
+    <p>Entra con tu correo y contraseña para compartir la compra.</p>
+    <form id="loginForm">
+      <label>Correo electrónico<input id="email" type="email" autocomplete="username" required="" maxlength="254"></label>
+      <label>Contraseña<input id="password" type="password" autocomplete="current-password" required=""></label>
+      <button class="cta" id="loginButton" type="submit">Entrar</button>
+    </form>
+    <p id="authMessage" role="status" aria-live="polite"></p>
+  </section>
+  <div class="account session screenOnly" id="sessionPanel">
+    <small id="currentUser">otxoko@gmail.com</small><button class="sec" id="logout" type="button">Salir</button>
+  </div>
+  <p class="screenOnly" id="syncState" role="status" aria-live="polite">Lista sincronizada en tiempo real.</p>
+  <div id="appContent" class="">
+  <section id="selectView">
+    <div class="list" id="catalog"><div class="row on"><button type="button" class="pick" aria-pressed="true"><span class="emo">🍎</span><span class="pname">Fruta</span><span class="tick">✓</span></button><input class="note" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Fruta" enterkeyhint="done" maxlength="300" data-product="Fruta"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🍔</span><span class="pname">Hamburguesas</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Hamburguesas" enterkeyhint="done" maxlength="300" data-product="Hamburguesas"></div><div class="row on"><button type="button" class="pick" aria-pressed="true"><span class="emo">🍗</span><span class="pname">Pechuga de pollo</span><span class="tick">✓</span></button><input class="note" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Pechuga de pollo" enterkeyhint="done" maxlength="300" data-product="Pechuga de pollo"></div><div class="row on"><button type="button" class="pick" aria-pressed="true"><span class="emo">🥓</span><span class="pname">Embutidos</span><span class="tick">✓</span></button><input class="note" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Embutidos" enterkeyhint="done" maxlength="300" data-product="Embutidos"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🧀</span><span class="pname">Queso</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Queso" enterkeyhint="done" maxlength="300" data-product="Queso"></div><div class="row on"><button type="button" class="pick" aria-pressed="true"><span class="emo">🫓</span><span class="pname">Roti</span><span class="tick">✓</span></button><input class="note" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Roti" enterkeyhint="done" maxlength="300" data-product="Roti"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🍝</span><span class="pname">Pastas hechas</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Pastas hechas" enterkeyhint="done" maxlength="300" data-product="Pastas hechas"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🥘</span><span class="pname">Mac</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Mac" enterkeyhint="done" maxlength="300" data-product="Mac"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🫒</span><span class="pname">Aceitunas</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Aceitunas" enterkeyhint="done" maxlength="300" data-product="Aceitunas"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🥤</span><span class="pname">Bebidas</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Bebidas" enterkeyhint="done" maxlength="300" data-product="Bebidas"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🥚</span><span class="pname">Huevos</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Huevos" enterkeyhint="done" maxlength="300" data-product="Huevos"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🧊</span><span class="pname">Congelados</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Congelados" enterkeyhint="done" maxlength="300" data-product="Congelados"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🐟</span><span class="pname">Atún</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Atún" enterkeyhint="done" maxlength="300" data-product="Atún"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🐠</span><span class="pname">Pescado</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Pescado" enterkeyhint="done" maxlength="300" data-product="Pescado"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🥫</span><span class="pname">Mayonesa</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Mayonesa" enterkeyhint="done" maxlength="300" data-product="Mayonesa"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🍫</span><span class="pname">Chocolate</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Chocolate" enterkeyhint="done" maxlength="300" data-product="Chocolate"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🍮</span><span class="pname">Postres</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Postres" enterkeyhint="done" maxlength="300" data-product="Postres"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🍦</span><span class="pname">Helados</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Helados" enterkeyhint="done" maxlength="300" data-product="Helados"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🫛</span><span class="pname">Vainas</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Vainas" enterkeyhint="done" maxlength="300" data-product="Vainas"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🌽</span><span class="pname">Maíz</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Maíz" enterkeyhint="done" maxlength="300" data-product="Maíz"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🍅</span><span class="pname">Tomate frito</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Tomate frito" enterkeyhint="done" maxlength="300" data-product="Tomate frito"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🥜</span><span class="pname">Frutos secos</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Frutos secos" enterkeyhint="done" maxlength="300" data-product="Frutos secos"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🍶</span><span class="pname">Yogures</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Yogures" enterkeyhint="done" maxlength="300" data-product="Yogures"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🍘</span><span class="pname">Tortitas</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Tortitas" enterkeyhint="done" maxlength="300" data-product="Tortitas"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🍟</span><span class="pname">Patatas fritas</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Patatas fritas" enterkeyhint="done" maxlength="300" data-product="Patatas fritas"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🍞</span><span class="pname">Pan</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Pan" enterkeyhint="done" maxlength="300" data-product="Pan"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🥯</span><span class="pname">Pan de hamburguesa</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Pan de hamburguesa" enterkeyhint="done" maxlength="300" data-product="Pan de hamburguesa"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🥖</span><span class="pname">Palitos</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Palitos" enterkeyhint="done" maxlength="300" data-product="Palitos"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🫗</span><span class="pname">Aceite</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Aceite" enterkeyhint="done" maxlength="300" data-product="Aceite"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🥛</span><span class="pname">Leche</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Leche" enterkeyhint="done" maxlength="300" data-product="Leche"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🍚</span><span class="pname">Arroces</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Arroces" enterkeyhint="done" maxlength="300" data-product="Arroces"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🫘</span><span class="pname">Legumbres</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Legumbres" enterkeyhint="done" maxlength="300" data-product="Legumbres"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🥐</span><span class="pname">Bollería</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Bollería" enterkeyhint="done" maxlength="300" data-product="Bollería"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">🍬</span><span class="pname">Barritas</span><span class="tick">✓</span></button><input class="note hidden" placeholder="Nota o cantidad (opcional)" aria-label="Nota para Barritas" enterkeyhint="done" maxlength="300" data-product="Barritas"></div><div class="row"><button type="button" class="pick" aria-pressed="false"><span class="emo">➕</span><span class="pname">Otros</span><span class="tick">✓</span></button><input class="note hidden" placeholder="¿Qué necesitas? (ej. pilas, detergente)" aria-label="Qué necesitas" enterkeyhint="done" maxlength="300" data-product="Otros"></div></div>
+    <div class="tools">
+      <button class="sec" id="import1">⬇️ Importar</button>
+      <button class="sec reset" id="resetCompra1" type="button">Vaciar lista</button>
+      <button class="sec" id="export1">⬆️ Exportar</button>
+    </div>
+  </section>
+
+  <section id="shoppingView" class="hidden">
+    <h2 class="printTitle">Índice</h2>
+    <div class="progress" id="progress">0 de 0 productos comprados</div>
+    <div class="track screenOnly" aria-hidden="true"><div class="fill" id="fill" style="width: 0%;"></div></div>
+    <div class="list" id="chosen"><p class="empty">No has seleccionado ningún producto.</p></div>
+    <div class="celebrate hidden" id="done">🎉 ¡Compra completa!</div>
+    <div class="tools screenOnly">
+      <button class="sec" id="pdf">🖨️ PDF</button>
+      <button class="sec" id="export2">⬆️ Exportar</button>
+      <button class="sec" id="import2">⬇️ Importar</button>
+      <button class="sec reset" id="resetCompra2" type="button">Vaciar lista</button>
+    </div>
+  </section>
+
+  </div>
+  <p class="msg" id="message" role="status"></p>
+</main>
+
+<div class="bar screenOnly" id="appBar">
+  <div class="inner">
+    <button class="sec hidden" id="back">✏️ Editar</button>
+    <button class="cta" id="finish">Ver mi compra (4)</button>
+  </div>
+</div>
+
+<div class="shade hidden" id="shade">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h3 id="sheetTitle"></h3>
+    <p id="sheetHelp"></p>
+    <textarea id="box" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+    <div class="btns">
+      <button class="p" id="sheetMain"></button>
+      <button class="s" id="sheetFile">📁 Elegir archivo .json</button>
+      <button class="s" id="sheetClose">Cerrar</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="file" accept=".json,application/json,text/plain" class="hidden">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const names=['Fruta','Hamburguesas','Pechuga de pollo','Embutidos','Queso','Roti','Pastas hechas','Mac','Aceitunas','Bebidas','Huevos','Congelados','Atún','Pescado','Mayonesa','Chocolate','Postres','Helados','Vainas','Maíz','Tomate frito','Frutos secos','Yogures','Tortitas','Patatas fritas','Pan','Pan de hamburguesa','Palitos','Aceite','Leche','Arroces','Legumbres','Bollería','Barritas','Otros'];
+const emoji={'Fruta':'🍎','Hamburguesas':'🍔','Pechuga de pollo':'🍗','Embutidos':'🥓','Queso':'🧀','Roti':'🫓','Pastas hechas':'🍝','Mac':'🥘','Aceitunas':'🫒','Bebidas':'🥤','Huevos':'🥚','Congelados':'🧊','Atún':'🐟','Pescado':'🐠','Mayonesa':'🥫','Chocolate':'🍫','Postres':'🍮','Helados':'🍦','Vainas':'🫛','Maíz':'🌽','Tomate frito':'🍅','Frutos secos':'🥜','Yogures':'🍶','Tortitas':'🍘','Patatas fritas':'🍟','Pan':'🍞','Pan de hamburguesa':'🥯','Palitos':'🥖','Aceite':'🫗','Leche':'🥛','Arroces':'🍚','Legumbres':'🫘','Bollería':'🥐','Barritas':'🍬','Otros':'➕'};
+const KEY='listaCompraMovil_v1';
+const $=id=>document.getElementById(id);
+let data=names.map(name=>({name,selected:false,note:'',bought:false}));
+let mode='select',sheetMode='export';
+
+function normalize(list){
+  const byName=new Map((Array.isArray(list)?list:[]).filter(p=>p&&typeof p.name==='string').map(p=>[p.name,p]));
+  return names.map(name=>{const p=byName.get(name)||{};const sel=p.selected===true;
+    return{name,selected:sel,bought:sel&&p.bought===true,note:typeof p.note==='string'?p.note.slice(0,300):''}});
+}
+function save(product,patch){
+  if(!ready)return;
+  if(product)enqueue(product.name,patch);
+  else data.forEach(p=>enqueue(p.name,{seleccionado:p.selected,nota:p.note,comprado:p.bought},false));
+  persist();scheduleFlush();
+}
+function load(){try{const raw=localStorage.getItem(KEY);if(raw)data=normalize(JSON.parse(raw))}catch(e){}}
+function theme(){
+  let t=null;try{t=localStorage.getItem('listaCompraTema')}catch(e){}
+  if(t)document.documentElement.setAttribute('data-theme',t);
+}
+function say(t){$('message').textContent=t;if(t)setTimeout(()=>{if($('message').textContent===t)$('message').textContent=''},3500)}
+function count(){return data.filter(p=>p.selected).length}
+
+function updateBar(){
+  const n=count();
+  if(mode==='select'){
+    $('finish').textContent=n?'Ver mi compra ('+n+')':'Ver mi compra';
+    $('sub').textContent=n?n+(n===1?' producto elegido':' productos elegidos'):'Toca lo que necesitas';
+  }
+}
+
+function catalog(){
+  const root=$('catalog');root.replaceChildren();
+  data.forEach(p=>{
+    const row=document.createElement('div');row.className='row'+(p.selected?' on':'');
+    const btn=document.createElement('button');btn.type='button';btn.className='pick';btn.setAttribute('aria-pressed',String(p.selected));
+    const e=document.createElement('span');e.className='emo';e.textContent=emoji[p.name]||'🛍️';
+    const n=document.createElement('span');n.className='pname';n.textContent=p.name;
+    const t=document.createElement('span');t.className='tick';t.textContent='✓';
+    btn.append(e,n,t);
+    const note=document.createElement('input');
+    note.className='note'+(p.selected?'':' hidden');
+    note.placeholder=p.name==='Otros'?'¿Qué necesitas? (ej. pilas, detergente)':'Nota o cantidad (opcional)';
+    note.value=p.note;
+    note.setAttribute('aria-label',p.name==='Otros'?'Qué necesitas':'Nota para '+p.name);
+    note.enterKeyHint='done';note.maxLength=300;note.dataset.product=p.name;
+    note.addEventListener('input',()=>{p.note=note.value.slice(0,300);save(p,{nota:p.note})});
+    note.addEventListener('keydown',ev=>{if(ev.key==='Enter')note.blur()});
+    btn.addEventListener('click',()=>{
+      p.selected=!p.selected;if(!p.selected)p.bought=false;
+      row.classList.toggle('on',p.selected);btn.setAttribute('aria-pressed',String(p.selected));
+      note.classList.toggle('hidden',!p.selected);
+      if(p.selected&&p.name==='Otros')note.focus();
+      save(p,{seleccionado:p.selected,comprado:p.bought});updateBar();
+    });
+    row.append(btn,note);root.append(row);
+  });
+}
+
+function shopping(){
+  const root=$('chosen');root.replaceChildren();
+  const chosen=data.filter(p=>p.selected);
+  const done=chosen.filter(p=>p.bought).length;
+  $('progress').textContent=done+' de '+chosen.length+' productos comprados';
+  $('fill').style.width=(chosen.length?done/chosen.length*100:0)+'%';
+  $('done').classList.toggle('hidden',!(chosen.length&&done===chosen.length));
+  chosen.forEach(p=>{
+    const b=document.createElement('button');b.type='button';b.className='buy'+(p.bought?' bought':'');
+    b.setAttribute('aria-pressed',String(p.bought));
+    const box=document.createElement('span');box.className='box';box.textContent='✓';
+    const t=document.createElement('span');t.className='t';
+    const strong=document.createElement('b');
+    const note=p.note.trim();
+    if(p.name==='Otros'&&note){strong.textContent=(emoji[p.name])+' '+note}
+    else{strong.textContent=(emoji[p.name]||'🛍️')+' '+p.name}
+    t.append(strong);
+    if(note&&p.name!=='Otros'){const s=document.createElement('small');s.textContent=note;t.append(s)}
+    b.append(box,t);
+    b.addEventListener('click',()=>{p.bought=!p.bought;save(p,{comprado:p.bought});shopping()});
+    root.append(b);
+  });
+  if(!chosen.length){const p=document.createElement('p');p.className='empty';p.textContent='No has seleccionado ningún producto.';root.append(p)}
+}
+
+function show(next){
+  mode=next;
+  $('selectView').classList.toggle('hidden',next!=='select');
+  $('shoppingView').classList.toggle('hidden',next!=='shopping');
+  $('back').classList.toggle('hidden',next!=='shopping');
+  $('finish').classList.toggle('hidden',next!=='select');
+  if(next==='select'){catalog();updateBar()}
+  else{shopping();$('sub').textContent='Marca lo que vas metiendo al carro'}
+  window.scrollTo(0,0);
+}
+
+/* Exportar / importar */
+function openSheet(m){
+  sheetMode=m;$('shade').classList.remove('hidden');
+  if(m==='export'){
+    $('sheetTitle').textContent='Exportar lista';
+    $('sheetHelp').textContent='Copia este texto y guárdalo (por ejemplo en Notas). Para recuperarlo, pégalo en Importar.';
+    $('box').value=JSON.stringify({version:1,products:data});$('box').readOnly=true;
+    $('sheetMain').textContent='Copiar';$('sheetFile').classList.add('hidden');
+    $('box').focus();$('box').select();
+  }else{
+    $('sheetTitle').textContent='Importar lista';
+    $('sheetHelp').textContent='Elige tu archivo indice.json (el que exportaste) o pega su contenido aquí.';
+    $('box').value='';$('box').readOnly=false;
+    $('sheetMain').textContent='Importar';$('sheetFile').classList.remove('hidden');
+  }
+}
+function closeSheet(){$('shade').classList.add('hidden')}
+async function copyText(){
+  const box=$('box');box.select();box.setSelectionRange(0,box.value.length);
+  try{await navigator.clipboard.writeText(box.value);say('Copiado al portapapeles.')}
+  catch(e){try{document.execCommand('copy');say('Copiado al portapapeles.')}catch(e2){say('Selecciona el texto y cópialo manualmente.')}}
+}
+function importText(text){
+  try{
+    if(text.length>100000)throw Error('grande');
+    const parsed=JSON.parse(text);
+    if(!parsed||!Array.isArray(parsed.products))throw Error('formato');
+    data=normalize(parsed.products);save();closeSheet();show(mode);say('Lista importada correctamente.');
+  }catch(err){say('No se ha podido importar. Comprueba que es una lista exportada por esta app.')}
+}
+$('sheetMain').addEventListener('click',()=>{sheetMode==='export'?copyText():importText($('box').value.trim())});
+$('sheetClose').addEventListener('click',closeSheet);
+$('shade').addEventListener('click',e=>{if(e.target===$('shade'))closeSheet()});
+$('sheetFile').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(f.size>100000){say('Archivo demasiado grande.');$('file').value='';return}
+  const r=new FileReader();r.onload=()=>{importText(String(r.result));$('file').value=''};r.readAsText(f);
+});
+async function oldExportFile(){
+  const json=JSON.stringify({version:1,products:data},null,2);
+  let dl=null;
+  try{dl=window.claude&&await window.claude.use('downloads')}catch(e){}
+  if(!dl){openSheet('export');return}
+  try{
+    await dl.save({filename:'indice.json',data:json});
+    say('Archivo indice.json guardado.');
+  }catch(err){
+    if(err&&err.code==='declined')return;
+    openSheet('export');
+  }
+}
+for(const id of ['export1','export2'])$(id).addEventListener('click',exportFile);
+for(const id of ['import1','import2'])$(id).addEventListener('click',()=>openSheet('import'));
+
+$('finish').addEventListener('click',()=>{
+  if(!count()){say('Selecciona al menos un producto.');return}
+  say('');show('shopping');
+});
+$('back').addEventListener('click',()=>show('select'));
+function resetCompra(){
+  if(!ready||!window.confirm('¿Vaciar la lista compartida y borrar todas sus notas?'))return;
+  data=normalize([]);
+  save();
+  show('select');
+  shopping();
+  say('Lista vaciada.');
+}
+$('resetCompra1').addEventListener('click',resetCompra);
+$('resetCompra2').addEventListener('click',resetCompra);
+$('pdf').addEventListener('click',()=>window.print());
+$('theme').addEventListener('click',()=>{
+  const cur=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  try{localStorage.setItem('listaCompraTema',next)}catch(e){}
+});
+
+/* Proyecto compartido. Solo clave pública; la autorización se aplica mediante RLS. */
+const SUPABASE_URL='https://kyrhqkvjcswimyejruyz.supabase.co';
+const SUPABASE_KEY='sb_publishable_a8vqFoOv4Zsl7GDgowZl0Q_rHdTas4d';
+let client=null,userId=null,ready=false,channel=null,epoch=0;
+let pending={},ids=new Map(),timer=null,poll=null,flushing=false,refreshing=false;
+let refreshAgain=false,realtime=false;
+const status=t=>{$('syncState').textContent=t};
+const cacheKey=()=> 'compraCompartida_v2_'+userId;
+function persist(){
+  if(!userId)return;
+  try{localStorage.setItem(cacheKey(),JSON.stringify({products:data,pending}))}
+  catch(e){status('No se puede guardar la copia local. Mantén esta página abierta hasta sincronizar.')}
+}
+function restore(){
+  pending={};
+  try{
+    const cached=JSON.parse(localStorage.getItem(cacheKey())||'null');
+    if(cached){
+      data=normalize(cached.products);
+      for(const name of names){
+        const p=cached.pending&&cached.pending[name];if(!p||typeof p!=='object')continue;
+        const patch={};
+        if(typeof p.seleccionado==='boolean')patch.seleccionado=p.seleccionado;
+        if(typeof p.comprado==='boolean')patch.comprado=p.comprado;
+        if(typeof p.nota==='string')patch.nota=p.nota.slice(0,300);
+        if(Object.keys(patch).length)pending[name]=patch;
+      }
+    }
+  }catch(e){}
+}
+function enqueue(name,patch,saveNow=true){
+  pending[name]={...pending[name],...patch};
+  if(saveNow)persist();
+  status(navigator.onLine?'Cambios pendientes de guardar…':'Sin conexión. Los cambios quedan pendientes en este dispositivo.');
+}
+function scheduleFlush(){clearTimeout(timer);timer=setTimeout(()=>flush(),400)}
+function repaint(){
+  // Mantener el foco y los objetos que utilizan los manejadores de cada producto.
+  if(mode==='shopping')shopping();
+  else{
+    const rows=$('catalog').children;
+    data.forEach((p,i)=>{
+      const row=rows[i];if(!row)return;
+      const btn=row.querySelector('button'),note=row.querySelector('input');
+      row.classList.toggle('on',p.selected);btn.setAttribute('aria-pressed',String(p.selected));
+      note.classList.toggle('hidden',!p.selected);
+      if(document.activeElement!==note)note.value=p.note;
+    });
+    updateBar();
+  }
+}
+function applyRows(rows){
+  const map=new Map();
+  for(const row of rows){
+    if(map.has(row.nombre))throw Error('Hay productos duplicados. Revisa preparar_supabase.sql.');
+    map.set(row.nombre,row);
+  }
+  if(names.some(n=>!map.has(n)))throw Error('Falta completar el catálogo: ejecuta preparar_supabase.sql en Supabase.');
+  ids=new Map(names.map(n=>[n,map.get(n).id]));
+  data.forEach(p=>{
+    const row={...map.get(p.name),...(pending[p.name]||{})};
+    p.selected=row.seleccionado===true;p.bought=p.selected&&row.comprado===true;
+    p.note=typeof row.nota==='string'?row.nota.slice(0,300):'';
+  });
+  persist();repaint();
+}
+async function readRows(){
+  const result=await client.from('productos_compra').select('id,nombre,seleccionado,nota,comprado,actualizado_en').limit(1000);
+  if(result.error)throw result.error;
+  return result.data;
+}
+async function refresh(){
+  if(!ready)return;
+  if(refreshing){refreshAgain=true;return}
+  refreshing=true;const token=epoch;
+  try{
+    const rows=await readRows();if(token!==epoch)return;
+    applyRows(rows);
+    if(!Object.keys(pending).length)status(realtime?'Lista sincronizada en tiempo real.':'Lista actualizada. Comprobando cambios cada 15 segundos.');
+  }catch(e){if(token===epoch)status('No se ha podido actualizar la lista. '+friendly(e))}
+  finally{refreshing=false;if(refreshAgain){refreshAgain=false;refresh()}}
+}
+async function flush(){
+  if(!ready||flushing||!navigator.onLine)return;
+  flushing=true;const token=epoch;
+  try{
+    for(const name of Object.keys(pending)){
+      if(token!==epoch)return;
+      const patch={...pending[name]};
+      let query=client.from('productos_compra').update({...patch,actualizado_en:new Date().toISOString()}).eq('id',ids.get(name));
+      // Un marcado antiguo no puede volver a comprar un producto que otro haya quitado.
+      if(patch.comprado===true&&patch.seleccionado!==true)query=query.eq('seleccionado',true);
+      const result=await query.select('id');
+      if(token!==epoch)return;
+      if(result.error)throw result.error;
+      if(!result.data||result.data.length!==1){
+        const check=await client.from('productos_compra').select('seleccionado').eq('id',ids.get(name)).maybeSingle();
+        if(token!==epoch)return;
+        if(!check.error&&check.data&&check.data.seleccionado===false&&patch.comprado===true&&patch.seleccionado!==true){
+          if(pending[name]&&pending[name].comprado===true)delete pending[name].comprado;
+          if(pending[name]&&!Object.keys(pending[name]).length)delete pending[name];
+          persist();say('Otro usuario ha quitado ese producto de la lista.');continue;
+        }
+        throw Error('El producto cambió o tu cuenta no tiene permiso para guardarlo. Revisa la lista y vuelve a intentarlo.');
+      }
+      for(const key of Object.keys(patch)){
+        if(pending[name]&&pending[name][key]===patch[key])delete pending[name][key];
+      }
+      if(pending[name]&&!Object.keys(pending[name]).length)delete pending[name];
+      persist();
+    }
+    if(token===epoch)await refresh();
+  }catch(e){if(token===epoch)status('Hay cambios sin guardar. '+friendly(e))}
+  finally{
+    flushing=false;
+    // No reenviar en bucle una escritura rechazada. Los eventos de red y el sondeo reintentan.
+  }
+}
+function friendly(e){
+  const m=String(e&&e.message||e||'Error de conexión');
+  if(/invalid login credentials/i.test(m))return 'Correo o contraseña incorrectos.';
+  if(/email not confirmed/i.test(m))return 'Confirma primero tu correo electrónico.';
+  if(/fetch|network|load failed/i.test(m))return 'Comprueba tu conexión a Internet.';
+  if(/row.level|permission|42501/i.test(m))return 'Esta cuenta no está autorizada para la lista.';
+  return m;
+}
+function lock(){
+  ready=false;epoch++;clearTimeout(timer);clearInterval(poll);poll=null;
+  if(channel&&client)client.removeChannel(channel);channel=null;realtime=false;
+  $('appContent').classList.add('hidden');$('appBar').classList.add('hidden');
+  $('sessionPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');
+  closeSheet();$('box').value='';$('file').value='';
+  userId=null;pending={};ids=new Map();data=normalize([]);catalog();shopping();
+}
+async function activate(session){
+  if(session&&session.user.id===userId)return;
+  lock();if(!session){status('');$('authMessage').textContent='';return}
+  const token=epoch;userId=session.user.id;
+  $('currentUser').textContent=session.user.email||'Sesión iniciada';
+  $('sessionPanel').classList.remove('hidden');
+  $('authMessage').textContent='Comprobando el acceso…';
+  try{
+    const access=await client.from('usuarios_compra').select('usuario_id').eq('usuario_id',userId).maybeSingle();
+    if(token!==epoch)return;if(access.error)throw access.error;
+    if(!access.data)throw Error('Tu cuenta no está autorizada para esta lista.');
+    restore();catalog();const rows=await readRows();if(token!==epoch)return;
+    applyRows(rows);ready=true;
+    $('loginPanel').classList.add('hidden');$('appContent').classList.remove('hidden');$('appBar').classList.remove('hidden');
+    show('select');$('authMessage').textContent='';
+    channel=client.channel('compra-'+userId)
+      .on('postgres_changes',{event:'*',schema:'public',table:'productos_compra'},()=>refresh())
+      .subscribe(state=>{
+        if(token!==epoch)return;realtime=state==='SUBSCRIBED';
+        if(realtime)refresh();
+        else status('Conectando actualizaciones. La lista se comprobará cada 15 segundos.');
+      });
+    poll=setInterval(()=>{if(navigator.onLine){flush();refresh()}},15000);
+    if(Object.keys(pending).length)flush();else status('Lista cargada. Conectando actualizaciones…');
+  }catch(e){
+    if(token!==epoch)return;
+    ready=false;userId=null;$('authMessage').textContent=friendly(e);status('No se ha abierto la lista compartida.');
+  }
+}
+async function boot(){
+  if(!window.supabase){$('authMessage').textContent='No se ha podido cargar la conexión. Comprueba Internet y recarga la página.';return}
+  try{
+    client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    client.auth.onAuthStateChange((event,session)=>{
+      // El trabajo de red queda fuera del bloqueo interno de Auth.
+      if(event==='SIGNED_OUT')lock();
+      setTimeout(()=>activate(session),0);
+    });
+    const result=await client.auth.getSession();if(result.error)throw result.error;
+    if(!userId)await activate(result.data.session);
+  }catch(e){$('authMessage').textContent=friendly(e)}
+}
+$('loginForm').addEventListener('submit',async event=>{
+  event.preventDefault();if(!client)return;
+  $('loginButton').disabled=true;$('authMessage').textContent='Entrando…';
+  try{
+    const result=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+    if(result.error)throw result.error;$('password').value='';await activate(result.data.session);
+  }catch(e){$('authMessage').textContent=friendly(e)}
+  finally{$('loginButton').disabled=false}
+});
+$('logout').addEventListener('click',async()=>{
+  if(Object.keys(pending).length){
+    await flush();
+    if(Object.keys(pending).length){say('Quedan cambios pendientes. Recupera la conexión antes de salir.');return}
+  }
+  try{const result=await client.auth.signOut({scope:'local'});if(result.error)throw result.error;lock();status('Sesión cerrada.')}
+  catch(e){say(friendly(e))}
+});
+window.addEventListener('online',()=>{flush();refresh()});
+window.addEventListener('offline',()=>status('Sin conexión. Los cambios quedan pendientes en este dispositivo.'));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){flush();refresh()}});
+window.addEventListener('beforeunload',event=>{
+  if(Object.keys(pending).length){persist();event.preventDefault();event.returnValue=''}
+});
+async function exportFile(){
+  const blob=new Blob([JSON.stringify({version:1,products:data},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='indice.json';document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);openSheet('export');
+}
+
+theme();catalog();updateBar();boot();
+</script>
+
+
+</body></html>
