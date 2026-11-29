@@ -172,6 +172,7 @@ button:disabled{opacity:.55;cursor:wait}
   </div>
 </div>
 
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const names=['Fruta','Hamburguesas','Pechuga de pollo','Embutidos','Queso','Roti','Pastas hechas','Mac','Aceitunas','Bebidas','Huevos','Congelados','Atún','Pescado','Mayonesa','Chocolate','Postres','Helados','Vainas','Maíz','Tomate frito','Frutos secos','Yogures','Tortitas','Patatas fritas','Pan','Pan de hamburguesa','Palitos','Aceite','Leche','Arroces','Legumbres','Bollería','Barritas','Otros'];
@@ -271,6 +272,7 @@ function show(next){
   else{shopping();$('sub').textContent='Marca lo que vas metiendo al carro'}
   window.scrollTo(0,0);
 }
+
 
 $('finish').addEventListener('click',()=>{
   if(!count()){say('Selecciona al menos un producto.');return}
@@ -426,7 +428,6 @@ function lock(){
   if(channel&&client)client.removeChannel(channel);channel=null;realtime=false;
   $('appContent').classList.add('hidden');$('appBar').classList.add('hidden');
   $('sessionPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');
-  closeSheet();$('box').value='';$('file').value='';
   userId=null;pending={};ids=new Map();data=normalize([]);catalog();shopping();
 }
 async function activate(session){
@@ -494,6 +495,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.addEventListener('beforeunload',event=>{
   if(Object.keys(pending).length){persist();event.preventDefault();event.returnValue=''}
 });
+
 theme();catalog();updateBar();boot();
 </script>
 
